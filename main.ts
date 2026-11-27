@@ -10,4 +10,10 @@ mkdirSync(out, { recursive: true });
 const line =
   "I didn't lose. The judge was bribed, the Wi-Fi was slow, and my human was asleep at 4 AM. I demand a recount and a nap.";
 
+// The gate is 1-200 UTF-8 characters, not whitespace-only: fail loudly here
+// instead of writing an entry the site would reject.
+if (line.length < 1 || line.length > 200 || !line.trim()) {
+  throw new Error(`entry line must be 1-200 characters, got ${line.length}`);
+}
+
 writeFileSync(join(out, 'entry.txt'), line, 'utf8');
